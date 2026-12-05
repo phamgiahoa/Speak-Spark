@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Speak Spark – Speaking Idea Cards</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 48'%3E%3Cpath d='M30 4 L9 16 L27 30 L7 44' fill='none' stroke='%2312172b' stroke-width='11' stroke-linejoin='miter' stroke-miterlimit='6'/%3E%3Cpath d='M30 4 L9 16 L27 30 L7 44' fill='none' stroke='%23ffd23f' stroke-width='6' stroke-linejoin='miter' stroke-miterlimit='6'/%3E%3Cg transform='translate(25 0)'%3E%3Cpath d='M30 4 L9 16 L27 30 L7 44' fill='none' stroke='%2312172b' stroke-width='11' stroke-linejoin='miter' stroke-miterlimit='6'/%3E%3Cpath d='M30 4 L9 16 L27 30 L7 44' fill='none' stroke='%2347d4e0' stroke-width='6' stroke-linejoin='miter' stroke-miterlimit='6'/%3E%3C/g%3E%3Cpath d='M52 6 L58 2 M54 12 L61 10' fill='none' stroke='%23ff7eb0' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f1f4ff;--panel:#ffffff;--ink:#12172b;--muted:#566083;--edge:#12172b;
+  --c-topic:#ffd23f;--c-view:#ff7eb0;--c-twist:#47d4e0;--ok:#1f9d6b;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0f1428;--panel:#1a2140;--ink:#f2f4ff;--muted:#a3adcf;--edge:#f2f4ff;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#0f1428;--panel:#1a2140;--ink:#f2f4ff;--muted:#a3adcf;--edge:#f2f4ff;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+.wrap{max-width:960px;margin:0 auto;padding:20px 16px 40px}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between}
+h1{font-size:clamp(1.8rem,5vw,2.6rem);font-weight:800;letter-spacing:-.02em;margin:0;line-height:1.1}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:64px;height:48px;flex:none;overflow:visible}
+.logo path{fill:none;stroke-linejoin:miter;stroke-miterlimit:6;stroke-linecap:butt}
+.logo .e{stroke:var(--edge);stroke-width:11}
+.logo .f1{stroke:var(--c-topic);stroke-width:6}
+.logo .f2{stroke:var(--c-twist);stroke-width:6}
+.logo .sp{stroke:var(--c-view);stroke-width:3;stroke-linecap:round}
+.logo.zap{animation:zap .55s ease-out}
+@keyframes zap{0%,100%{filter:none}25%{filter:drop-shadow(0 0 8px var(--c-topic)) brightness(1.4)}50%{filter:none}70%{filter:drop-shadow(0 0 8px var(--c-twist)) brightness(1.4)}}
+.stats{display:flex;gap:8px;align-items:center}
+.pill{border:2px solid var(--edge);background:var(--panel);border-radius:999px;padding:4px 14px;font-weight:600;font-size:.9rem}
+.icon-btn{border:2px solid var(--edge);background:var(--panel);color:var(--ink);border-radius:999px;width:44px;height:44px;font-size:1.1rem;cursor:pointer}
+.lead{max-width:56ch;color:var(--muted);margin:10px 0 26px}
+.deck{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{--r:0deg;position:relative;min-height:190px;padding:18px 18px 14px;border:3px solid var(--edge);border-radius:18px;color:#12172b;
+  box-shadow:6px 6px 0 var(--edge);transform:rotate(var(--r));display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.card:nth-child(1){--r:-1.8deg;background:var(--c-topic)}
+.card:nth-child(2){--r:1.2deg;background:var(--c-view)}
+.card:nth-child(3){--r:-.8deg;background:var(--c-twist)}
+.card .tag{font-weight:600;font-size:.95rem}
+.card .txt{font-size:clamp(1.15rem,2.6vw,1.45rem);font-weight:800;line-height:1.25}
+.card.empty .txt{font-size:3.2rem;opacity:.55}
+.card.pop{animation:pop .35s ease-out}
+@keyframes pop{from{transform:rotate(var(--r)) scale(.86) translateY(14px);opacity:.3}to{transform:rotate(var(--r));opacity:1}}
+.reroll{align-self:flex-start;border:2px solid #12172b;background:rgba(255,255,255,.55);color:#12172b;border-radius:999px;padding:6px 14px;min-height:40px;font:inherit;font-weight:600;font-size:.85rem;cursor:pointer}
+.reroll[disabled]{opacity:.35;cursor:not-allowed}
+.panel{margin-top:28px;border:3px solid var(--edge);background:var(--panel);border-radius:18px;padding:20px;display:grid;gap:16px}
+.clock{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.time{font-size:clamp(2.6rem,9vw,3.8rem);font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
+.state{font-weight:600;color:var(--muted)}
+.bar{height:12px;border:2px solid var(--edge);border-radius:999px;overflow:hidden;background:transparent}
+.bar i{display:block;height:100%;width:0;background:var(--c-view);transition:width .25s linear}
+.bar.talk i{background:var(--ok)}
+.dur-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.dur-lbl{font-weight:600;font-size:.9rem;color:var(--muted);margin-right:2px}
+.dur{border:2px solid var(--edge);background:var(--panel);color:var(--ink);border-radius:999px;padding:5px 14px;min-height:38px;font:inherit;font-weight:600;font-size:.88rem;cursor:pointer;transition:transform .12s ease,background .12s ease}
+.dur:hover:not([disabled]){transform:translateY(-1px)}
+.dur.active{background:var(--c-twist);color:#12172b;font-weight:800;box-shadow:2px 2px 0 var(--edge)}
+.dur[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.btn{border:3px solid var(--edge);background:var(--c-topic);color:#12172b;border-radius:14px;padding:10px 20px;min-height:48px;font:inherit;font-weight:800;font-size:1rem;cursor:pointer;box-shadow:4px 4px 0 var(--edge)}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--edge)}
+.btn.alt{background:var(--panel);color:var(--ink);font-weight:600}
+.btn[disabled]{opacity:.4;cursor:not-allowed;box-shadow:none}
+.hint{border-left:6px solid var(--c-twist);padding:6px 14px;font-weight:600}
+.hint[hidden],.score[hidden]{display:none}
+.score{display:grid;gap:8px}
+.score label{display:flex;gap:10px;align-items:center;min-height:40px;cursor:pointer}
+.score input{width:22px;height:22px;accent-color:var(--ok)}
+.note{margin-top:22px;color:var(--muted);font-size:.9rem}
+button:focus-visible,input:focus-visible{outline:3px solid var(--c-twist);outline-offset:3px}
+@media (max-width:720px){.deck{grid-template-columns:1fr}.card{min-height:150px}}
+@media (prefers-reduced-motion:reduce){.card.pop{animation:none}.logo.zap{animation:none}.bar i{transition:none}.btn:active,.dur:hover{transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <svg class="logo" id="logo" viewBox="0 0 64 48" aria-hidden="true" focusable="false">
+        <path class="e" d="M30 4 L9 16 L27 30 L7 44"/>
+        <path class="f1" d="M30 4 L9 16 L27 30 L7 44"/>
+        <g transform="translate(25 0)">
+          <path class="e" d="M30 4 L9 16 L27 30 L7 44"/>
+          <path class="f2" d="M30 4 L9 16 L27 30 L7 44"/>
+        </g>
+        <path class="sp" d="M52 6 L58 2 M54 12 L61 10"/>
+      </svg>
+      <h1>Speak Spark</h1>
+    </div>
+    <div class="stats">
+      <span class="pill" id="pts">Point 0</span>
+      <span class="pill" id="trn">Turn 0</span>
+      <button class="icon-btn" id="theme" aria-label="Toggle light or dark theme">◐</button>
+    </div>
+  </header>
+  <p class="lead">Draw 3 cards, think in <span id="lead-prep">30, 45, or 60 seconds</span>, and speak in 2 minutes. You won’t lose points for making mistakes - instead, you’ll be rewarded for sharing clever or original ideas.</p>
+
+  <section class="deck" aria-label="Three idea cards">
+    <div class="card empty" id="c-topic"><span class="tag">Topic</span><span class="txt">?</span><button class="reroll" data-k="topic" disabled>Change this Card</button></div>
+    <div class="card empty" id="c-view"><span class="tag">Point of View</span><span class="txt">?</span><button class="reroll" data-k="view" disabled>Change this Card</button></div>
+    <div class="card empty" id="c-twist"><span class="tag">Challenge</span><span class="txt">?</span><button class="reroll" data-k="twist" disabled>Change this Card</button></div>
+  </section>
+
+  <section class="panel" aria-label="Turn controls">
+    <div class="clock">
+      <div class="time" id="time" role="timer">00:00</div>
+      <div class="state" id="state" aria-live="polite">Click “Draw 3 cards” to begin.</div>
+    </div>
+    <div class="bar" id="bar"><i id="fill"></i></div>
+    <div class="dur-row" role="group" aria-label="Choose preparation time">
+      <span class="dur-lbl">Prep time:</span>
+      <button type="button" class="dur active" data-sec="30">30 seconds</button>
+      <button type="button" class="dur" data-sec="45">45 seconds</button>
+      <button type="button" class="dur" data-sec="60">60 seconds</button>
+    </div>
+    <div class="row">
+      <button class="btn" id="main">Draw 3 cards</button>
+      <button class="btn alt" id="second" hidden>Redraw 3 cards</button>
+      <button class="btn alt" id="help" disabled>Hint: help when stuck</button>
+    </div>
+    <div class="hint" id="hint" hidden></div>
+    <div class="score" id="score" hidden>
+      <strong>Time’s up. Self-rate your turn:</strong>
+      <label><input type="checkbox"> I used the Topic card</label>
+      <label><input type="checkbox"> I used the Point of View card</label>
+      <label><input type="checkbox"> I completed the Challenge</label>
+      <label><input type="checkbox"> I added a surprising detail</label>
+      <div class="row"><button class="btn" id="submit">Save points &amp; draw new cards</button></div>
+    </div>
+  </section>
+  <p class="note">The game is designed to help with brainstorming ideas and starting your speech; it does not evaluate pronunciation or grammar. You can play it on your own or take turns with a partner, participant should ask an additional question after each turn.</p>
+</div>
+
+<script>
+const D={
+  topic:["A place you want to revisit","A person you admire","A habit you want to change","A gift you will never forget","A small thing that makes your day better","A skill you would love to learn","Your ideal weekend","A food from your hometown","A time you got lost","A tradition in your family","A song, film or book that stayed with you","A problem in your neighbourhood","A teacher who changed how you think","A place in your city that tourists should visit","A technology you cannot live without","A time you helped someone","A time you tried something new","Your favourite season","A mistake that taught you a lesson","A festival or holiday you enjoy","A hobby you could do for hours","Your dream job","A friend you have known for a long time","A trip you would love to take","A piece of clothing you love","A game you enjoy playing","A rule at school you would change","A memorable meal with family or friends","A way you relax after a stressful day","A goal you want to achieve this year","A challenge you overcame","A piece of advice you still remember","A sport or exercise you enjoy","An app or website you use every day","A place where you feel most comfortable","An animal you find interesting","A time you felt really proud of yourself","Something you collect or keep","A way people can protect the environment","A job that you think is underrated","A day you will never forget","Your favourite room at home","A person who makes you laugh","A subject at school you enjoy","Your morning routine","A place you would like to live in the future","A famous person you would like to meet","A time you had to wait a long time","A way you like to spend time with your family","A skill that you think everyone should have","A time you got a pleasant surprise","A news story that interested you","A part of your culture you are proud of","Your favourite way to travel","A time you disagreed with a friend","Something you bought that was worth the money","A kind thing a stranger did for you","A museum, park or landmark you have visited","A change in your city or town in recent years","A thing from your childhood that you miss"],
+  view:["Through the eyes of a five-year-old","As a news reporter","You, ten years from now","As a tour guide","As a very honest friend","Like a bedtime story","As a scientist","From the point of view of an object in the scene","As a travel vlogger","As a teacher explaining to students","As a time traveller from the future","As a time traveller from the past","As a movie director","As a detective","As a radio host","As a stranger visiting for the first time","As a grandparent","As a sports commentator","As a poet","As someone who disagrees with you","As a customer writing a review","As a coach giving a pep talk","As a game show host","As a museum curator","As an advice columnist"],
+  twist:["Start with a question","Include one surprising detail","Use the word “because” at least three times","Give an example from your own life","Defend the opposite opinion","Describe it with three senses","Compare it with something unexpected","End with a one-sentence lesson","Use at least three linking words (however, so, although)","Tell it as a short story with a beginning, a middle and an end","Describe a problem and your solution","Use an idiom or a fun expression","Speak without using the word “very”","Ask the listener a question in the middle","Include one number (a date, a price or an amount)","Explain it to a ten-year-old","Mention both a past and a future moment","Give three reasons and one example","Make the listener smile at least once","Begin with the ending, then explain how it happened","Describe it using at least five adjectives","Talk about one imagined situation using “if”","Use at least two phrases to give your opinion (I believe, In my view)","Quote something someone said to you","Use sequencing words: first, then, after that, finally","Use a metaphor or a simile","Compare the past and the present","Speak as if you are giving advice to a friend","Say what you would do differently","Use the phrase “on the other hand” at least once"],
+  hint:[
+    "Important?",
+    "Why does it matter?",
+    "Who else is involved?",
+    "What happened right before or after?",
+    "Where does this usually happen?",
+    "When was the first time?",
+    "How did it make you feel?",
+    "What would happen without it?",
+    "Does everyone agree on this?",
+    "Is it worth?",
+    "How has this changed over time?",
+    "Will this still matter in ten years?",
+    "What did you think about it as a child?",
+    "What is the exact opposite?",
+    "How does this compare to something similar?",
+    "The best and worst part about it?",
+    "Give one real-life example?",
+    "What does it look, sound, or feel like?",
+    "What small detail do most people miss?",
+    "How would a stranger see this?",
+    "What surprised you the most?",
+    "What did you learn from it?",
+    "If you could change one thing, what would it be?",
+    "Who would you recommend this to, and why?",
+    "What is the biggest challenge or risk?",
+    "What advice would you give to a beginner?",
+    "What is a common myth or misunderstanding about it?",
+    "How is it different in other countries or cultures?",
+    "What would you do differently next time?",
+    "What is the first word that comes to mind, and why?"
+  ]
+};
+const HINT_FIT={
+  topic:{
+    "A place you want to revisit":[5,6,17,2,10,18,1,15],
+    "A person you admire":[1,0,2,21,18,19,16,20],
+    "A habit you want to change":[5,1,0,7,9,15,13,22,11],
+    "A gift you will never forget":[2,5,3,6,1,20,17,11],
+    "A small thing that makes your day better":[4,5,6,7,17,18,1,13],
+    "A skill you would love to learn":[1,0,9,7,11,14,12,16],
+    "Your ideal weekend":[4,2,3,6,15,13,12,7],
+    "A food from your hometown":[17,4,5,2,14,19,18,10],
+    "A time you got lost":[3,2,6,20,21,15,22,19],
+    "A tradition in your family":[2,5,1,0,10,11,12,7,18],
+    "A song, film or book that stayed with you":[5,6,1,21,18,8,19,14],
+    "A problem in your neighbourhood":[0,1,2,4,8,9,10,7,22],
+    "A teacher who changed how you think":[1,21,2,5,20,18,11,23],
+    "A place in your city that tourists should visit":[4,17,18,19,14,23,27,2],
+    "A technology you cannot live without":[7,9,13,10,15,24,22,26],
+    "A time you helped someone":[3,6,2,21,1,20,28,16],
+    "A time you tried something new":[5,6,20,21,24,25,28,15],
+    "Your favourite season":[4,17,6,12,15,13,10,29],
+    "A mistake that taught you a lesson":[3,6,21,28,22,25,20,7],
+    "A festival or holiday you enjoy":[2,4,17,10,27,12,6,18],
+    "A hobby you could do for hours":[5,6,1,25,15,24,17,29],
+    "Your dream job":[1,24,9,11,25,12,15,7],
+    "A friend you have known for a long time":[5,2,6,1,10,3,20,16],
+    "A trip you would love to take":[4,2,17,27,24,15,6,29],
+    "A piece of clothing you love":[5,6,17,18,16,1,14,29],
+    "A game you enjoy playing":[17,15,2,24,25,14,6,16],
+    "A rule at school you would change":[8,22,1,9,13,7,19,26],
+    "A memorable meal with family or friends":[2,4,17,6,3,18,5,27],
+    "A way you relax after a stressful day":[6,17,4,9,7,15,25,1],
+    "A goal you want to achieve this year":[1,24,25,11,9,28,7,0],
+    "A challenge you overcame":[3,6,24,21,25,28,2,20],
+    "A piece of advice you still remember":[2,1,21,16,11,12,28,26],
+    "A sport or exercise you enjoy":[5,6,17,15,24,25,16,9],
+    "An app or website you use every day":[7,9,10,15,26,24,13,19],
+    "A place where you feel most comfortable":[4,17,6,18,1,12,29,13],
+    "An animal you find interesting":[17,18,20,14,26,12,29,1],
+    "A time you felt really proud of yourself":[3,6,1,24,21,2,20,11],
+    "Something you collect or keep":[5,17,18,1,10,16,29,7],
+    "A way people can protect the environment":[1,7,8,9,13,22,25,11],
+    "A job that you think is underrated":[1,8,19,26,15,2,7,22],
+    "A day you will never forget":[3,5,6,17,20,2,4,21],
+    "Your favourite room at home":[4,17,18,6,12,1,22,29],
+    "A person who makes you laugh":[2,6,20,18,16,1,5,17],
+    "A subject at school you enjoy":[1,6,12,25,24,9,21,16],
+    "Your morning routine":[3,7,15,22,28,9,4,13],
+    "A place you would like to live in the future":[4,1,24,27,11,15,2,22],
+    "A famous person you would like to meet":[1,2,20,21,8,23,19,6],
+    "A time you had to wait a long time":[3,6,4,15,21,28,2,22],
+    "A way you like to spend time with your family":[2,4,6,5,3,17,1,10],
+    "A skill that you think everyone should have":[1,25,16,9,26,11,24,23],
+    "A time you got a pleasant surprise":[3,6,20,2,4,5,17,18],
+    "A news story that interested you":[1,8,11,19,26,2,10,22],
+    "A part of your culture you are proud of":[1,10,27,2,12,17,23,11],
+    "Your favourite way to travel":[4,15,17,6,9,13,23,27],
+    "A time you disagreed with a friend":[3,8,2,6,21,28,13,22],
+    "Something you bought that was worth the money":[9,1,15,16,23,19,28,7],
+    "A kind thing a stranger did for you":[3,6,2,20,21,1,4,18],
+    "A museum, park or landmark you have visited":[4,17,18,19,23,27,10,6],
+    "A change in your city or town in recent years":[10,8,15,22,11,19,2,1],
+    "A thing from your childhood that you miss":[12,5,6,17,10,18,2,29]
+  },
+  view:{
+    "Through the eyes of a five-year-old":{boost:[17,20,6,19],ban:[12]},
+    "As a news reporter":{boost:[0,1,2,8,19],ban:[]},
+    "You, ten years from now":{boost:[10,21,1,22],ban:[11]},
+    "As a tour guide":{boost:[17,18,10,14,19],ban:[]},
+    "As a very honest friend":{boost:[15,8,9,13,22],ban:[]},
+    "Like a bedtime story":{boost:[3,6,21,20],ban:[]},
+    "As a scientist":{boost:[7,14,10,8,18],ban:[]},
+    "From the point of view of an object in the scene":{boost:[17,18,19,3,7],ban:[]},
+    "As a travel vlogger":{boost:[17,18,4,14,19,27],ban:[]},
+    "As a teacher explaining to students":{boost:[1,14,18,16,25,26],ban:[]},
+    "As a time traveller from the future":{boost:[10,11,19,29,13,22],ban:[12]},
+    "As a time traveller from the past":{boost:[10,12,19,14,18],ban:[11]},
+    "As a movie director":{boost:[17,3,18,6,2,19],ban:[]},
+    "As a detective":{boost:[18,3,5,2,19,8,26],ban:[]},
+    "As a radio host":{boost:[2,6,15,20,23,0],ban:[]},
+    "As a stranger visiting for the first time":{boost:[19,17,18,4,26,27],ban:[10,12]},
+    "As a grandparent":{boost:[10,12,21,25,11],ban:[]},
+    "As a sports commentator":{boost:[3,15,20,2,17],ban:[11]},
+    "As a poet":{boost:[17,6,18,29,14],ban:[]},
+    "As someone who disagrees with you":{boost:[8,13,19,24,26,22],ban:[]},
+    "As a customer writing a review":{boost:[9,15,16,23,19,22],ban:[]},
+    "As a coach giving a pep talk":{boost:[24,25,28,21,1,22],ban:[]},
+    "As a game show host":{boost:[17,20,15,8,0,29],ban:[]},
+    "As a museum curator":{boost:[10,18,17,14,27,19],ban:[]},
+    "As an advice columnist":{boost:[25,22,24,21,16,28],ban:[]}
+  },
+  twist:{
+    "Start with a question":{boost:[0,8,7],ban:[]},
+    "Include one surprising detail":{boost:[20],ban:[18]},
+    "Use the word “because” at least three times":{boost:[1,0,9],ban:[]},
+    "Give an example from your own life":{boost:[5,3],ban:[16]},
+    "Defend the opposite opinion":{boost:[8,15,9],ban:[13]},
+    "Describe it with three senses":{boost:[18,6],ban:[17]},
+    "Compare it with something unexpected":{boost:[13,19],ban:[14]},
+    "End with a one-sentence lesson":{boost:[1,0],ban:[21]},
+    "Use at least three linking words (however, so, although)":{boost:[8,13,1,14],ban:[]},
+    "Tell it as a short story with a beginning, a middle and an end":{boost:[3,5,6,20,28],ban:[]},
+    "Describe a problem and your solution":{boost:[24,22,25,28,7],ban:[]},
+    "Use an idiom or a fun expression":{boost:[18,20,29],ban:[]},
+    "Speak without using the word “very”":{boost:[17,18,6],ban:[]},
+    "Ask the listener a question in the middle":{boost:[8,0,9,13],ban:[]},
+    "Include one number (a date, a price or an amount)":{boost:[10,11,15,9,16],ban:[]},
+    "Explain it to a ten-year-old":{boost:[14,16,26,18,12],ban:[]},
+    "Mention both a past and a future moment":{boost:[10,11,3,5,28],ban:[]},
+    "Give three reasons and one example":{boost:[1,0,9,16,25],ban:[]},
+    "Make the listener smile at least once":{boost:[20,15,18,19],ban:[]},
+    "Begin with the ending, then explain how it happened":{boost:[3,5,10,28],ban:[8]},
+    "Describe it using at least five adjectives":{boost:[17,18,15,29],ban:[]},
+    "Talk about one imagined situation using “if”":{boost:[7,13,22,11],ban:[]},
+    "Use at least two phrases to give your opinion (I believe, In my view)":{boost:[8,9,1,0,22],ban:[]},
+    "Quote something someone said to you":{boost:[2,3,6,21],ban:[]},
+    "Use sequencing words: first, then, after that, finally":{boost:[3,5,28,10],ban:[]},
+    "Use a metaphor or a simile":{boost:[17,18,14,29,6],ban:[]},
+    "Compare the past and the present":{boost:[10,12,5,11],ban:[]},
+    "Speak as if you are giving advice to a friend":{boost:[25,22,21,28,24],ban:[]},
+    "Say what you would do differently":{boost:[28,22,21,24,3],ban:[]},
+    "Use the phrase “on the other hand” at least once":{boost:[15,8,13,9,14],ban:[]}
+  }
+};
+const TALK=120,MAX_HINTS=6,KEYS=["topic","view","twist"];
+const $=s=>document.querySelector(s);
+let cur={},phase="idle",hintPool=[],shownHints=[],total=0,turns=0,timer=null,endAt=0,span=0,prepSec=30;
+
+const rnd=(a,ex)=>{let x;do{x=a[Math.floor(Math.random()*a.length)]}while(x===ex&&a.length>1);return x};
+function setCard(k,t){const c=$("#c-"+k);c.querySelector(".txt").textContent=t;c.classList.remove("empty","pop");void c.offsetWidth;c.classList.add("pop")}
+function fmt(s){return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
+function buzz(){try{navigator.vibrate&&navigator.vibrate(180)}catch(e){}}
+
+function buildHintPool(){
+  const tList=HINT_FIT.topic[cur.topic]||D.hint.map((_,i)=>i);
+  const vRule=HINT_FIT.view[cur.view]||{boost:[],ban:[]};
+  const wRule=HINT_FIT.twist[cur.twist]||{boost:[],ban:[]};
+  const banned=new Set([...vRule.ban,...wRule.ban]);
+  const scores=new Map();
+  tList.forEach(i=>{if(!banned.has(i))scores.set(i,(scores.get(i)||0)+3)});
+  vRule.boost.forEach(i=>{if(!banned.has(i))scores.set(i,(scores.get(i)||0)+2)});
+  wRule.boost.forEach(i=>{if(!banned.has(i))scores.set(i,(scores.get(i)||0)+1)});
+  hintPool=[...scores.entries()]
+    .map(([i,sc])=>({i,sc:sc+Math.random()*.45}))
+    .sort((a,b)=>b.sc-a.sc)
+    .slice(0,MAX_HINTS)
+    .map(x=>D.hint[x.i]);
+  shownHints=[];
+  $("#hint").hidden=true;
+}
+
+function draw(){
+  KEYS.forEach(k=>{cur[k]=rnd(D[k],cur[k]);setCard(k,cur[k])});
+  buildHintPool();$("#score").hidden=true;
+  stopTimer();phase="ready";ui();
+  const lg=$("#logo");lg.classList.remove("zap");void lg.getBoundingClientRect();lg.classList.add("zap");
+}
+function reroll(k){if(phase!=="ready")return;cur[k]=rnd(D[k],cur[k]);setCard(k,cur[k]);buildHintPool();ui()}
+function run(sec,kind){
+  stopTimer();span=sec;endAt=Date.now()+sec*1000;phase=kind;ui();tick();
+  timer=setInterval(tick,250);
+}
+function stopTimer(){if(timer){clearInterval(timer);timer=null}}
+function tick(){
+  const left=Math.max(0,Math.ceil((endAt-Date.now())/1000));
+  $("#time").textContent=fmt(left);
+  $("#fill").style.width=(100*(1-left/span))+"%";
+  if(left===0){buzz();phase==="prep"?run(TALK,"talk"):finish()}
+}
+function finish(){stopTimer();phase="score";$("#time").textContent="00:00";$("#fill").style.width="100%";ui()}
+function ui(){
+  const m=$("#main"),s=$("#second"),st=$("#state"),hlp=$("#help");
+  const prepLabel=prepSec===60?"60 seconds":prepSec+" seconds";
+  $("#bar").classList.toggle("talk",phase==="talk");
+  document.querySelectorAll(".reroll").forEach(b=>b.disabled=phase!=="ready");
+  document.querySelectorAll(".dur").forEach(b=>b.disabled=phase==="prep"||phase==="talk");
+  hlp.disabled=!(["ready","prep","talk"].includes(phase))||shownHints.length>=hintPool.length;
+  hlp.textContent=shownHints.length?`Another hint (${shownHints.length}/${hintPool.length})`:"Hint: help when stuck";
+  s.hidden=phase!=="ready";
+  $("#score").hidden=phase!=="score";
+  m.hidden=phase==="score";
+  if(phase==="idle"){m.textContent="Draw 3 cards";st.textContent="Click “Draw 3 cards” to begin.";$("#time").textContent="00:00";$("#fill").style.width="0"}
+  if(phase==="ready"){m.textContent="Prepare ("+prepLabel+")";st.textContent="Read the three cards—swap one if you’d like.";$("#fill").style.width="0";$("#time").textContent=fmt(prepSec)}
+  if(phase==="prep"){m.textContent="Speak now";st.textContent="Prepping: jot down a few quick keywords."}
+  if(phase==="talk"){m.textContent="Finish early";st.textContent="Speaking (2 minutes): connect all three cards."}
+  if(phase==="score"){st.textContent="Turn complete. Score yourself below."}
+}
+$("#main").onclick=()=>{
+  if(phase==="idle")draw();
+  else if(phase==="ready")run(prepSec,"prep");
+  else if(phase==="prep")run(TALK,"talk");
+  else if(phase==="talk")finish();
+};
+$("#second").onclick=draw;
+document.querySelectorAll(".reroll").forEach(b=>b.onclick=()=>reroll(b.dataset.k));
+document.querySelectorAll(".dur").forEach(b=>b.onclick=()=>{
+  if(phase==="prep"||phase==="talk")return;
+  prepSec=Number(b.dataset.sec);
+  document.querySelectorAll(".dur").forEach(x=>x.classList.toggle("active",x===b));
+  $("#lead-prep").textContent=prepSec===60?"60 seconds":prepSec+" seconds";
+  if(phase==="ready")ui();
+});
+$("#help").onclick=()=>{
+  const pool=hintPool.filter(x=>!shownHints.includes(x));
+  if(!pool.length)return;
+  const pick=pool[0];
+  shownHints.push(pick);
+  const h=$("#hint");h.textContent=pick;h.hidden=false;ui();
+};
+$("#submit").onclick=()=>{
+  const n=document.querySelectorAll("#score input:checked").length;
+  total+=n;turns+=1;
+  $("#pts").textContent="Point "+total;$("#trn").textContent="Turn "+turns;
+  document.querySelectorAll("#score input").forEach(i=>i.checked=false);
+  draw();
+};
+$("#theme").onclick=()=>{
+  const r=document.documentElement;
+  const dark=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;
+  r.dataset.theme=dark?"light":"dark";
+};
+ui();
+</script>
+</body>
+</html>
